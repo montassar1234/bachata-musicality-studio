@@ -18,6 +18,7 @@ venv/
 *.log
 experiments/results_multi/segment_*.wav
 experiments/results_multi/test_transition.mp3
+experiments/results_multi/energy_probe.wav
 output/pdf/*_check_*.png
 output/pdf/rapport_final_last_page_check.png
 
