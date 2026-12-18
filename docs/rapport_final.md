@@ -14,7 +14,7 @@ Le projet comporte deux niveaux :
 - **J1 - GenAI :** génération contrôlée de grilles audio de güira et expérimentation de bruitage/débruitage inspirée DDPM, avec une baseline déterministe et des sorties conservées ;
 - **J2 - Multi-LLM / Green AI :** cascade Qwen3 0.6B puis Qwen3 1.7B, avec contrôle de réponse, comparaison ponctuelle, mesure de latence et analyse des coûts et limites environnementales.
 
-Le prototype local est fonctionnel : interface, API FastAPI, génération audio, extraction MP3/WAV/vidéo, analyse Librosa et appels Ollama ont été testés. Une comparaison additionnelle de 12 cas structurés avec cinq modèles locaux révèle cependant que **aucun des cinq modèles ne respecte intégralement le contrat JSON demandé**. La décision actuelle est **GO sous conditions pour une démonstration locale et un POC pédagogique**, mais **pas GO pour une mise en production publique** : le corpus bachata annoté, le monitoring permanent, la mesure énergétique et la validation indépendante des réponses restent à compléter.
+Le prototype local est fonctionnel : interface, API FastAPI, génération audio, extraction MP3/WAV/vidéo, analyse Librosa et appels Ollama ont été testés. Une comparaison additionnelle de 12 cas structurés avec cinq modèles locaux révèle cependant que **aucun des cinq modèles ne respecte intégralement le contrat JSON demandé**. Une mesure CodeCarbon courte est également archivée. La décision actuelle est **GO sous conditions pour une démonstration locale et un POC pédagogique**, mais **pas GO pour une mise en production publique** : le corpus bachata annoté, le monitoring permanent, la panne contrôlée et la validation indépendante des réponses restent à compléter.
 
 ## 1. Problème métier, utilisateurs et valeur
 
@@ -106,7 +106,7 @@ Le protocole reproductible est dans `experiments/benchmark_modeles_gratuits.py` 
 | DeepSeek-R1 1.5B | 1,1 Go | 0/12 | 8,630 s | 10,160 s | Plus lent et produit des champs non conformes |
 | Qwen3 1.7B | 1,4 Go | 0/12 | 8,491 s | 12,396 s | Reprend mieux les motifs, mais met souvent `tempo_change=null` |
 
-Ce résultat **ne prouve pas une meilleure qualité de Qwen3**. Il justifie uniquement Qwen3 0.6B comme **premier appel le plus rapide dans le prototype actuel**, sous contrôle déterministe ; aucun des modèles ne constitue encore un fallback fiable pour une réponse JSON stricte. La comparaison montre précisément pourquoi une réponse fluide en langage naturel ou une validation par mots clés ne suffit pas. Avant validation métier, il faut corriger le contrat de sortie, relancer les mêmes cas et faire vérifier un échantillon de réponses par un enseignant ou danseur expert. Les modèles gratuits exécutés localement évitent les frais d’API, mais leur énergie reste non mesurée.
+Ce résultat **ne prouve pas une meilleure qualité de Qwen3**. Il justifie uniquement Qwen3 0.6B comme **premier appel le plus rapide dans le prototype actuel**, sous contrôle déterministe ; aucun des modèles ne constitue encore un fallback fiable pour une réponse JSON stricte. La comparaison montre précisément pourquoi une réponse fluide en langage naturel ou une validation par mots clés ne suffit pas. Avant validation métier, il faut corriger le contrat de sortie, relancer les mêmes cas et faire vérifier un échantillon de réponses par un enseignant ou danseur expert. Les modèles gratuits exécutés localement évitent les frais d’API ; leur mesure énergétique reste limitée à un protocole CodeCarbon court.
 
 **Grok** n’a pas été inclus dans le benchmark local : l’API officielle xAI nécessite une clé et une facturation à l’usage. Il peut constituer une comparaison cloud séparée, avec mesure du coût par token, de la latence réseau et des règles de confidentialité ; il ne doit pas être présenté comme un modèle local gratuit dans ce projet.
 
@@ -148,7 +148,7 @@ Sur C01, le repère attendu à 8 s est retrouvé par B0 et G1-A, mais pas par G1
 
 ### Limites J1
 
-Le timbre et le gabarit sont partagés entre les cas. Le détecteur connaît le tempo et la position attendue sert à vérifier le résultat. Il n’existe pas encore de test d’écoute humain, de corpus réel annoté, ni de métrique de diversité perceptuelle. La diffusion inverse est un prototype pédagogique sur grille de gains, pas un modèle audio génératif pré-entraîné.
+Le timbre et le gabarit sont partagés entre les cas. Le détecteur connaît le tempo et la position attendue sert à vérifier le résultat. Il n’existe pas encore de test d’écoute humain ni de corpus réel annoté ; le protocole prévu est décrit dans `data/real_corpus_plan.md`. La diffusion inverse est un prototype pédagogique sur grille de gains, pas un modèle audio génératif pré-entraîné.
 
 ## 5. Jalon J2 - Multi-LLM
 
@@ -183,7 +183,9 @@ Le coût financier direct d’appel API observé est 0 EUR, car les modèles son
 
 ### Energie et CO2e
 
-Aucune mesure directe Wh/kWh n’a été instrumentée. Aucun facteur PUE ou intensité carbone n’est donc appliqué. Le CO2e est **ND**, conformément aux consignes : le prix API, le nombre d’appels ou les tokens ne suffisent pas à déduire une énergie. Une prochaine expérience doit instrumenter la machine locale avec CodeCarbon ou une mesure énergétique documentée.
+Une première mesure locale a été réalisée avec CodeCarbon et conservée dans `experiments/results_multi/energy_co2e.csv`. Sur un passage par opération, les consommations observées sont : génération audio 0,001414 Wh ; Qwen3 0.6B 0,045645 Wh ; Gemma 3 1B 0,061275 Wh ; Llama 3.2 1B 0,076143 Wh ; DeepSeek-R1 1.5B 0,133312 Wh ; Qwen3 1.7B 0,121326 Wh. Les émissions correspondantes sont également conservées dans le CSV.
+
+Ces valeurs sont **mesurées par CodeCarbon sur cette machine**, mais elles restent indicatives : un seul passage par opération, durée courte, mesure logicielle, puissance GPU partiellement observable et aucune extrapolation à un autre poste. L’énergie et le CO2e ne sont donc plus `ND` pour ce protocole précis, mais restent `ND` pour un usage général ou une production. Le cas DeepSeek-R1 a consommé 0,133312 Wh et n’a pas renvoyé d’explication ; cela doit être interprété comme le coût d’un appel échoué, pas comme une mesure de qualité.
 
 ### Optimisation
 
@@ -208,6 +210,7 @@ L’interface est accessible sur `http://127.0.0.1:5173`. Les endpoints `/health
 - compilation Python et import : OK ;
 - smoke test réel : `evidence/smoke.json` ;
 - charge à deux paliers : `outputs/load_bachata_api.csv` ;
+- énergie et CO2e CodeCarbon : `experiments/results_multi/energy_co2e.csv` ;
 - tests MP3/WAV et correction du `struct.error` : `docs/test_report.md` ;
 - code, artefacts audio, CSV et traces dans le dépôt.
 
@@ -247,7 +250,7 @@ Le ROI ne sera défendable qu’après mesure du volume réel, du temps réellem
 Conditions restantes :
 
 1. ajouter un jeu réel annoté par des experts et au moins dix cas Multi-LLM indépendants ;
-2. instrumenter énergie/CO2e et tokens/coûts, ou documenter une impossibilité reproductible ;
+2. répéter énergie/CO2e sur plusieurs passages et compléter les tokens/coûts si une API distante est testée ;
 3. ajouter CI, dashboard minimal, panne contrôlée et preuve de reprise ;
 4. renseigner le dépôt GitHub et la contribution individuelle dans le mail final.
 

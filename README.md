@@ -17,6 +17,7 @@ Projet GenAI et Multi-LLM de l’ECE. Le premier exercice apprend à reconnaîtr
 - [Preuve smoke test](evidence/smoke.json)
 - [Mesures de charge](outputs/load_bachata_api.csv)
 - [Comparaison réelle des cinq modèles locaux](experiments/results_multi/benchmark_modeles_gratuits.json) et [script reproductible](experiments/benchmark_modeles_gratuits.py)
+- [Mesure CodeCarbon énergie/CO2e](experiments/results_multi/energy_co2e.csv) et [plan du corpus réel](data/real_corpus_plan.md)
 - [Cadrage du cours 2 — points 1 à 4 (Word)](docs/cadrage_cours2_points_1_a_4.docx)
 - [Présentation de soutenance avec le clip de güira et les LLM locaux (PowerPoint)](presentations/Bachata_JJ_Practice_Soutenance_LLM_Locaux.pptx)
 - [Première preuve GenAI et architecture Multi-LLM cible](docs/04_poc_v1_plan_v2.md)

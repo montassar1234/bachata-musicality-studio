@@ -24,6 +24,7 @@
 | Charge `/generate-exercise`, concurrence 1 | 4/4, moyenne 256,2 ms, p95 empirique 255,7 ms |
 | Charge `/generate-exercise`, concurrence 3 | 6/6, moyenne 819,6 ms, p95 empirique 875,2 ms |
 | Export du rapport et du one-pager PDF | OK, rapport 5 pages, one-pager 1 page |
+| Mesure CodeCarbon génération audio + cinq modèles | OK sous conditions, résultats dans `experiments/results_multi/energy_co2e.csv` |
 
 ## Limites assumées
 
@@ -31,4 +32,4 @@
 - Une musique réelle sans annotation experte produit une analyse indicative, pas un verdict absolu.
 - La classification automatique exacte de majao et mambo nécessite un corpus annoté d’extraits bachata.
 - Le frontend Lovable est API-ready, mais `localhost` ne peut pas être appelé depuis une version publiée sans déployer l’API Python sur HTTPS.
-- L’énergie, le CO2e, les tokens, la CI, le dashboard et la panne contrôlée Ollama ne sont pas encore mesurés dans ce dépôt ; ils sont déclarés ND dans le rapport final.
+- La mesure CodeCarbon est locale, courte et réalisée sur un seul passage ; elle ne doit pas être extrapolée à la production. Les tokens cloud, la CI, le dashboard et la panne contrôlée Ollama restent à compléter.

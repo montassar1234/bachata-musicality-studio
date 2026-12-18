@@ -1,0 +1,7 @@
+operation,duration_s,energy_kwh,co2e_kg,error,result_preview,method
+audio_generation,9.205,1.4143130556172723e-06,5.860913302477976e-08,,"(16.0, 8.0)","CodeCarbon offline, one local run; carbon intensity resolved by CodeCarbon"
+llm_qwen3:0.6b,9.75,4.564465638838845e-05,1.8915145607348173e-06,,"Le tempo reste stable, ce qui signifie que le rythme du jeu est constant, tandis","CodeCarbon offline, one local run; carbon intensity resolved by CodeCarbon"
+llm_gemma3:1b,11.392,6.127495583313615e-05,2.5392341697251618e-06,,"Le tempo reste stable, ce qui signifie que la vitesse de la musique est constant","CodeCarbon offline, one local run; carbon intensity resolved by CodeCarbon"
+llm_deepseek-r1:1.5b,25.331,0.0001333123475003174,5.524463680413153e-06,Le modèle n’a renvoyé aucune explication.,,"CodeCarbon offline, one local run; carbon intensity resolved by CodeCarbon"
+llm_llama3.2:1b,13.976,7.614272916678334e-05,3.1553546966715013e-06,,"Le motif est un ensemble de notes ou de sons qui forment un ensemble musical, ta","CodeCarbon offline, one local run; carbon intensity resolved by CodeCarbon"
+llm_qwen3:1.7b,27.043,0.00012132581666581789,5.027741842631493e-06,,"Dans le derecho, la guira joue des grattemments courts sur les temps et entre le","CodeCarbon offline, one local run; carbon intensity resolved by CodeCarbon"

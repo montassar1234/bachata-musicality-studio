@@ -23,7 +23,7 @@ flowchart LR
 | Capacité | deux paliers sans erreur | 4/4 puis 6/6, p95 255,7 puis 875,2 ms | `outputs/load_bachata_api.csv` | GO sous conditions |
 | Fiabilité | panne et reprise prouvées | non exécuté sur Ollama | ND | À tester |
 | Qualité Multi-LLM | au moins 10 cas communs | 3 questions + 1 cascade tempo archivées | `experiments/results_multi/` | À compléter |
-| Green AI | énergie et CO2e sourcés | non mesurés | ND | À compléter |
+| Green AI | énergie et CO2e sourcés | CodeCarbon local sur six opérations, un passage par opération | `experiments/results_multi/energy_co2e.csv` | GO sous conditions |
 | Sécurité | Ollama non exposé, pas de secret | écoute locale et dépôt sans clé | configuration locale | OK POC |
 | Reproductibilité | README + dépendances | commandes locales disponibles | `README.md` | OK POC |
 
@@ -35,5 +35,5 @@ flowchart LR
 ## Trois actions restantes
 
 1. ajouter 10 cas réels annotés et comparer mono-0.6B, mono-1.7B, cascade ;
-2. instrumenter énergie/CO2e et tokens/coûts ;
+2. compléter les compteurs tokens/coûts cloud si une API distante est testée ;
 3. ajouter CI, dashboard, alertes et test de reprise Ollama.

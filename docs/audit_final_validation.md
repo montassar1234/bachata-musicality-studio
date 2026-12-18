@@ -20,7 +20,7 @@
 | Comparaison qualité/latence | `benchmark_modeles_gratuits.json` | **OK sous conditions** | Les cinq modèles font 0/12 au contrat JSON strict ; corriger le contrat avant usage métier |
 | Coûts directs | `outputs/finops_green.csv` | **OK** | 0 EUR est uniquement le coût API local observé |
 | Tokens | Benchmark JSON, `outputs/finops_green.csv` | **PARTIEL** | Les compteurs Ollama sont présents dans le benchmark ; le coût par token cloud reste ND |
-| Énergie et CO2e | `outputs/finops_green.csv`, rapport | **PARTIEL** | Mesurer avec CodeCarbon ou un wattmètre pour une version finale complète |
+| Énergie et CO2e | `outputs/finops_green.csv`, `experiments/results_multi/energy_co2e.csv`, rapport | **OK sous conditions** | Mesure CodeCarbon locale réalisée ; répéter plusieurs passages ou utiliser un wattmètre pour une mesure production |
 | Business case et ROI | Section 8 du rapport | **OK sous conditions** | Les scénarios sont explicitement illustratifs, pas un ROI observé |
 | Déploiement et tests | `README.md`, `docs/test_report.md`, `evidence/smoke.json` | **OK** | Rejouer les commandes sur le poste de remise si nécessaire |
 | Charge | `outputs/load_bachata_api.csv` | **OK sous conditions** | Petit N ; ne constitue pas un SLO de production |
@@ -33,7 +33,7 @@
 
 ## 2. Décision
 
-Le projet est présentable pour une démonstration académique locale. Les résultats sont reproductibles sur l’environnement documenté et les limites sont signalées. La mise en production publique n’est pas validée à ce stade, car il manque une panne contrôlée, un monitoring permanent, une mesure énergétique et un corpus réel annoté.
+Le projet est présentable pour une démonstration académique locale. Les résultats sont reproductibles sur l’environnement documenté et les limites sont signalées. La mise en production publique n’est pas validée à ce stade, car il manque une panne contrôlée, un monitoring permanent et un corpus réel annoté. Une mesure CodeCarbon locale existe, mais elle reste courte et indicative.
 
 ## 3. Actions prioritaires avant l’envoi
 
@@ -45,7 +45,7 @@ Le projet est présentable pour une démonstration académique locale. Les résu
 
 1. Ajouter une preuve de panne/reprise Ollama dans `evidence/`.
 2. Corriger le contrat JSON ou assouplir le validateur après revue humaine.
-3. Ajouter une mesure d’énergie documentée.
+3. Répéter la mesure d’énergie sur plusieurs passages ou avec un wattmètre si une décision production est nécessaire.
 
 ### Facultatif
 
@@ -63,7 +63,7 @@ Veuillez trouver ci-joint les éléments de validation de mon projet individuel 
 - rapport final : problématique, architecture GenAI/Multi-LLM, protocole, résultats, limites, business case et industrialisation ;
 - one-pager : synthèse du projet et de ma contribution individuelle.
 
-Le prototype est validé pour une démonstration locale. Les modèles locaux Qwen3, Gemma 3, DeepSeek-R1 et Llama ont été comparés sur un protocole identique. Les coûts API directs sont nuls dans le parcours local testé. Les mesures d’énergie, de CO2e et la validation sur un corpus bachata réel restent identifiées comme limites et travaux futurs.
+Le prototype est validé pour une démonstration locale. Les modèles locaux Qwen3, Gemma 3, DeepSeek-R1 et Llama ont été comparés sur un protocole identique. Les coûts API directs sont nuls dans le parcours local testé. Une mesure CodeCarbon courte est fournie ; la validation sur un corpus bachata réel et la panne contrôlée restent des limites et travaux futurs.
 
 Cordialement,  
 Montassar ZOUAGHI
