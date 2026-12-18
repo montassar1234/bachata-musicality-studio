@@ -33,7 +33,7 @@
 
 ## 2. Décision
 
-Le projet est présentable pour une démonstration académique locale. Les résultats sont reproductibles sur l’environnement documenté et les limites sont signalées. La mise en production publique n’est pas validée à ce stade, car il manque une panne contrôlée, un monitoring permanent et un corpus réel annoté. Une mesure CodeCarbon locale existe, mais elle reste courte et indicative.
+Le projet est présentable pour une démonstration académique locale. Les résultats sont reproductibles sur l’environnement documenté et les limites sont signalées. La mise en production publique n’est pas validée à ce stade, car il manque un monitoring permanent et un corpus réel annoté. Une mesure CodeCarbon locale et une panne Ollama contrôlée existent, mais la mesure énergétique reste courte et indicative.
 
 ## 3. Actions prioritaires avant l’envoi
 
@@ -43,9 +43,9 @@ Le projet est présentable pour une démonstration académique locale. Les résu
 
 ### Important
 
-1. Ajouter une preuve de panne/reprise Ollama dans `evidence/`.
-2. Corriger le contrat JSON ou assouplir le validateur après revue humaine.
-3. Répéter la mesure d’énergie sur plusieurs passages ou avec un wattmètre si une décision production est nécessaire.
+1. Corriger le contrat JSON ou assouplir le validateur après revue humaine.
+2. Répéter la mesure d’énergie sur plusieurs passages ou avec un wattmètre si une décision production est nécessaire.
+3. Ajouter un monitoring permanent et des alertes avant toute exposition publique.
 
 ### Facultatif
 
@@ -63,7 +63,7 @@ Veuillez trouver ci-joint les éléments de validation de mon projet individuel 
 - rapport final : problématique, architecture GenAI/Multi-LLM, protocole, résultats, limites, business case et industrialisation ;
 - one-pager : synthèse du projet et de ma contribution individuelle.
 
-Le prototype est validé pour une démonstration locale. Les modèles locaux Qwen3, Gemma 3, DeepSeek-R1 et Llama ont été comparés sur un protocole identique. Les coûts API directs sont nuls dans le parcours local testé. Une mesure CodeCarbon courte est fournie ; la validation sur un corpus bachata réel et la panne contrôlée restent des limites et travaux futurs.
+Le prototype est validé pour une démonstration locale. Les modèles locaux Qwen3, Gemma 3, DeepSeek-R1 et Llama ont été comparés sur un protocole identique. Les coûts API directs sont nuls dans le parcours local testé. Une mesure CodeCarbon courte et une preuve de panne/reprise Ollama sont fournies ; la validation sur un corpus bachata réel et le monitoring permanent restent des limites et travaux futurs.
 
 Cordialement,  
 Montassar ZOUAGHI

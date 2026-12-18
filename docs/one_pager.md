@@ -38,7 +38,7 @@ Qwen3 0.6B est le modèle principal. Qwen3 1.7B intervient lorsque le premier mo
 
 ## Limites et décision
 
-Les résultats sont techniques et portent sur un petit jeu synthétique partageant le même timbre. Les modèles de langage interprètent des mesures et du contexte ; ils n’écoutent pas directement le fichier. Le contrôle lexical historique est insuffisant face au test JSON strict. Grok n’est pas benchmarké car son API est distante et facturée à l’usage. L’énergie, le CO2e, la CI, le dashboard et la panne contrôlée restent à instrumenter.
+Les résultats sont techniques et portent sur un petit jeu synthétique partageant le même timbre. Les modèles de langage interprètent des mesures et du contexte ; ils n’écoutent pas directement le fichier. Le contrôle lexical historique est insuffisant face au test JSON strict. Grok n’est pas benchmarké car son API est distante et facturée à l’usage. Une mesure CodeCarbon locale et une panne Ollama contrôlée sont archivées ; la CI, le dashboard et le monitoring permanent restent à compléter.
 
 Les modèles commerciaux plus puissants (Grok, GPT, Claude, Gemini) ont été écartés du POC principal pour conserver un projet gratuit, local, reproductible et maîtrisé sur le plan des données.
 
