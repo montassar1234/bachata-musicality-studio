@@ -1,0 +1,15 @@
+Bachata Musicality Studio est un projet qui combine la danse et l’intelligence artificielle pour aider les danseurs à reconnaître les changements de musicalité.
+
+En bachata, le tempo peut rester stable alors que le motif de güira change. Une simple mesure du BPM ne suffit donc pas pour reconnaître la musicalité.
+
+L’utilisateur importe un extrait ou génère un exercice de 16 secondes. Le système analyse le signal, indique un repère de transition et demande au danseur d’identifier le motif.
+
+L’audio est d’abord analysé par Librosa. Les mesures sont ensuite transmises aux modèles de langage sous forme de contexte structuré. Les modèles expliquent les résultats, mais ne prétendent pas écouter directement le fichier.
+
+Plusieurs modèles locaux ont été comparés. Qwen3 0.6B est utilisé en premier car il est le plus rapide sur le matériel disponible. Un modèle plus grand peut être appelé en secours, mais la qualité doit encore être améliorée.
+
+Le projet fonctionne sur un ordinateur personnel limité. Les mesures CodeCarbon permettent d’observer la consommation énergétique de chaque modèle. Les résultats restent locaux et ne sont pas extrapolés à une infrastructure de production.
+
+Une panne contrôlée d’Ollama a été testée. L’API reste joignable, mais le système indique correctement que le moteur LLM n’est plus prêt. Après redémarrage, le service redevient disponible.
+
+Le projet est prêt pour une démonstration académique locale. Les prochaines étapes sont la constitution d’un corpus bachata réel annoté, la validation humaine et l’ajout d’un monitoring permanent.

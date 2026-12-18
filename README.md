@@ -119,3 +119,11 @@ Les modèles commerciaux plus puissants (Grok, GPT, Claude, Gemini) ne sont pas 
 - [Résultats Multi-LLM](experiments/results_multi/questions.json)
 
 Le frontend Lovable est API-ready. Le backend local est lancé avec `python -m uvicorn api:app --host 127.0.0.1 --port 8000`.
+## Vidéo explicative
+
+Une vidéo académique de 2 min 30 s présente le problème, l’architecture GenAI/Multi-LLM, les contraintes matérielles, Green AI et la résilience :
+
+- [Vidéo explicative MP4](output/video/bachata_musicality_studio_explainer.mp4)
+- [Script de voix off](output/video/voiceover_script_fr.txt)
+- Génération reproductible : `python scripts/create_project_video.py`
+
