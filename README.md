@@ -1,5 +1,7 @@
 # Bachata J&J Practice
 
+**Dépôt GitHub public :** https://github.com/montassar1234/bachata-musicality-studio
+
 Projet GenAI et Multi-LLM de l’ECE. Le premier exercice apprend à reconnaître le passage du *derecho* au *majao* à l’écoute de la güira.
 
 ## Documents du projet

@@ -9,7 +9,7 @@
 
 | Exigence du professeur | Fichier ou preuve | Statut | Correction nécessaire |
 |---|---|---|---|
-| Dépôt GitHub accessible | `README.md`, rapport et one-pager | **MANQUANT** | Créer ou renseigner l’URL GitHub et donner l’accès au professeur |
+| Dépôt GitHub accessible | `README.md`, rapport, one-pager, dépôt public | **OK** | URL vérifiée : https://github.com/montassar1234/bachata-musicality-studio |
 | Rapport argumenté | `docs/rapport_final.md`, `output/pdf/rapport_final_bachata_musicality_studio.pdf` | **OK** | Remplacer le placeholder GitHub |
 | One-pager d’une page | `docs/one_pager.md`, PDF associé | **OK** | Remplacer le placeholder GitHub |
 | Problématique et hypothèses | Sections 1 et 4 du rapport | **OK** | Ajouter une validation utilisateur si disponible |
@@ -39,8 +39,7 @@ Le projet est présentable pour une démonstration académique locale. Les résu
 
 ### Bloquant
 
-1. Renseigner l’URL GitHub réelle dans `docs/rapport_final.md` et `docs/one_pager.md`.
-2. Vérifier que le professeur peut accéder au dépôt.
+1. Vérifier que le professeur peut accéder au dépôt.
 
 ### Important
 
@@ -60,7 +59,7 @@ Bonjour Monsieur,
 
 Veuillez trouver ci-joint les éléments de validation de mon projet individuel **Bachata Musicality Studio** :
 
-- dépôt GitHub : **[URL À RENSEIGNER]** ;
+- dépôt GitHub : https://github.com/montassar1234/bachata-musicality-studio ;
 - rapport final : problématique, architecture GenAI/Multi-LLM, protocole, résultats, limites, business case et industrialisation ;
 - one-pager : synthèse du projet et de ma contribution individuelle.
 

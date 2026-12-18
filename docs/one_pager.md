@@ -5,7 +5,7 @@
 **Projet :** Bachata Musicality Studio  
 **Membre :** Montassar ZOUAGHI  
 **Contribution :** travail individuel - cadrage, architecture, génération audio, API, interface, expérimentation, Multi-LLM, documentation et validation.  
-**Dépôt GitHub :** à renseigner.
+**Dépôt GitHub :** https://github.com/montassar1234/bachata-musicality-studio
 
 ## Problématique
 

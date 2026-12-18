@@ -3,7 +3,7 @@
 **Modules :** Generative AI and Diffusion Models ; Multi-LLM Architectures and Eco-Responsible AI  
 **Auteur :** Montassar ZOUAGHI (travail individuel)  
 **Date de validation locale :** 18 décembre 2026  
-**Dépôt GitHub :** à renseigner avant l’envoi au professeur
+**Dépôt GitHub :** https://github.com/montassar1234/bachata-musicality-studio
 
 ## Résumé exécutif
 
