@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bachata Musicality Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div class="logo">♫</div>
+        <div>
+          <h1>Bachata Musicality Studio</h1>
+          <p>Entraînez votre oreille : Derecho, Majao, Mambo.</p>
+        </div>
+        <span id="backend-status" class="status">Connexion…</span>
+      </header>
+
+      <nav class="tabs" aria-label="Modes">
+        <button class="tab active" data-tab="exercise">Exercice</button>
+        <button class="tab" data-tab="real">Musique réelle</button>
+        <button class="tab" data-tab="analysis">Multi-modèles</button>
+      </nav>
+
+      <section id="exercise" class="view active">
+        <div class="card">
+          <h2>Exercice débutant</h2>
+          <p class="muted">Un rythme contrôlé est généré. Écoutez puis identifiez le motif après le marqueur.</p>
+          <label>Scénario musical</label>
+          <div class="choices" id="scenario-choices">
+            <button class="choice selected" data-scenario="derecho_majao">Derecho → Majao</button>
+            <button class="choice" data-scenario="majao_mambo">Majao → Mambo</button>
+            <button class="choice" data-scenario="stable">Motif stable</button>
+          </div>
+          <div class="controls">
+            <label class="switch"><input id="bongo" type="checkbox" checked /><span></span>Bongo en option</label>
+            <label>Tempo <strong><span id="bpm-value">128</span> BPM</strong><input id="bpm" type="range" min="110" max="150" value="128" /></label>
+          </div>
+          <button id="generate" class="primary">Générer l’audio</button>
+          <div id="exercise-error" class="error hidden"></div>
+          <div id="exercise-audio" class="hidden result-area">
+            <audio id="exercise-player" controls></audio>
+            <div class="marker">Transition attendue : <strong id="marker-label">8 s</strong></div>
+            <label>Quel motif entendez-vous après le marqueur ?</label>
+            <div class="choices" id="exercise-answers">
+              <button class="answer" data-answer="derecho">Derecho</button>
+              <button class="answer" data-answer="majao">Majao</button>
+              <button class="answer" data-answer="mambo">Mambo</button>
+              <button class="answer" data-answer="no_change">Aucun changement</button>
+            </div>
+            <div id="exercise-result"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="real" class="view">
+        <div class="card">
+          <h2>Labo musique réelle</h2>
+          <p class="muted">Importez un extrait MP3, WAV ou une vidéo MP4/MOV. Le backend extrait un segment court.</p>
+          <input id="media-file" type="file" accept=".mp3,.wav,.mp4,.mov,.m4v,audio/mpeg,audio/wav,video/mp4,video/quicktime" />
+          <div class="controls compact">
+            <label>Durée <select id="excerpt"><option value="short">Courte (16 s)</option><option value="long">Longue (40 s)</option></select></label>
+            <label>Début (secondes) <input id="start" type="number" min="0" step="0.5" value="0" /></label>
+          </div>
+          <button id="extract" class="primary" disabled>Extraire l’extrait</button>
+          <div id="real-error" class="error hidden"></div>
+          <div id="real-audio" class="hidden result-area">
+            <div class="stats"><span>Source : <b id="source-type">—</b></span><span>BPM estimé : <b id="bpm-estimate">—</b></span></div>
+            <audio id="real-player" controls></audio>
+            <label>Instrument observé</label>
+            <div class="choices" id="instrument-choices">
+              <button class="choice selected" data-instrument="guira">Güira</button><button class="choice" data-instrument="bongo">Bongo</button><button class="choice" data-instrument="bass">Basse</button><button class="choice" data-instrument="guitar">Guitare</button>
+            </div>
+            <label>Quel motif entendez-vous après le marqueur ?</label>
+            <div class="choices" id="real-answers"><button class="answer" data-answer="derecho">Derecho</button><button class="answer" data-answer="majao">Majao</button><button class="answer" data-answer="mambo">Mambo</button><button class="answer" data-answer="no_change">Aucun changement</button></div>
+            <div id="real-result"></div>
+            <div id="real-llm" class="llm-box hidden">
+              <h3>Avis des modèles locaux</h3>
+              <p class="muted">Les modèles reçoivent les mesures audio et le contexte, puis répondent séparément.</p>
+              <div id="real-llm-content"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="analysis" class="view">
+        <div class="card">
+          <h2>Analyse multi-modèles</h2>
+          <p class="muted">Les mesures audio sont calculées par Librosa. Les réponses et le routage Qwen sont conservés dans le backend.</p>
+          <div class="model-grid"><div><small>Modèle principal</small><b>qwen3:0.6b</b></div><div><small>Modèle de secours</small><b>qwen3:1.7b</b></div></div>
+          <pre id="analysis-output">Répondez à un exercice ou importez un extrait pour afficher l’analyse.</pre>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+Voici Bachata Musicality Studio, la version locale de l’interface Lovable intégrée au projet. Elle est connectée au backend FastAPI local et aux modèles Qwen3 disponibles sur l’ordinateur.
+
+Dans l’onglet Exercice, je choisis un scénario musical : Derecho vers Majao, Majao vers Mambo ou motif stable. Je peux activer le bongo, régler le tempo et générer un nouvel extrait audio.
+
+L’application affiche ensuite le lecteur audio et le marqueur de transition. Le danseur écoute l’extrait, choisit le motif entendu après le marqueur, puis reçoit un résultat : correcte, partiellement correcte ou à corriger.
+
+Dans l’onglet Musique réelle, l’utilisateur peut importer un extrait audio ou une vidéo. Le système extrait le segment, estime le BPM, permet de choisir l’instrument observé et présente une réponse indicative lorsque aucune annotation experte n’est disponible.
+
+Dans l’onglet Multi-modèles, l’application sépare les mesures audio des réponses des modèles. Le modèle principal et le modèle de secours sont affichés séparément. Cette architecture permet de comparer les réponses tout en conservant une stratégie de repli locale.
+
+Cette démonstration utilise bien le code frontend Lovable téléchargé, intégré dans le dossier lovable-ui, et non la prévisualisation Lovable en ligne ni l’ancienne interface Streamlit.
+
+Le prototype est donc exécutable localement avec l’interface Lovable, le proxy local et l’API FastAPI. Les prochaines étapes sont la validation humaine des motifs et la constitution d’un corpus bachata annoté.

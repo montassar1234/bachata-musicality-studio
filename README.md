@@ -127,3 +127,16 @@ Une vidéo académique de 2 min 30 s présente le problème, l’architecture Ge
 - [Script de voix off](output/video/voiceover_script_fr.txt)
 - Génération reproductible : `python scripts/create_project_video.py`
 
+## Interface Lovable intégrée
+
+Le code frontend exporté de Lovable est intégré dans [`lovable-ui`](lovable-ui/). La démo locale utilise cette interface, un proxy HTTP et l’API FastAPI :
+
+```powershell
+cd lovable-ui/local-demo
+python server.py
+```
+
+Puis ouvrir `http://127.0.0.1:5173`.
+
+- [Vidéo de l’interface Lovable intégrée](output/video/bachata_musicality_studio_lovable_local_demo.mp4)
+
