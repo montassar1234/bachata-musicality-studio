@@ -62,7 +62,9 @@ def healthz() -> dict:
 def readyz() -> dict:
     """Readiness : distinguer API joignable et moteur Ollama réellement prêt."""
     try:
-        with urlopen("http://127.0.0.1:11434/api/tags", timeout=1) as response:
+        # Ollama peut mettre plus d'une seconde à répondre après le chargement
+        # d'un modèle sur une machine disposant de peu de VRAM.
+        with urlopen("http://127.0.0.1:11434/api/tags", timeout=5) as response:
             if response.status != 200:
                 raise RuntimeError(f"Ollama HTTP {response.status}")
         return {"status": "ready", "models": ["qwen3:0.6b", "qwen3:1.7b"], "llm_check": "reachable"}

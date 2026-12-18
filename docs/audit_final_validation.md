@@ -25,7 +25,7 @@
 | Déploiement et tests | `README.md`, `docs/test_report.md`, `evidence/smoke.json` | **OK** | Rejouer les commandes sur le poste de remise si nécessaire |
 | Charge | `outputs/load_bachata_api.csv` | **OK sous conditions** | Petit N ; ne constitue pas un SLO de production |
 | Monitoring et traçabilité | `X-Trace-Id`, `/healthz`, `/readyz` | **PARTIEL** | Pas encore de dashboard ni d’alerte permanente |
-| Résilience | `docs/incident_runbook.md`, `docs/deployment_decision.md` | **PARTIEL** | La panne Ollama contrôlée et la reprise restent à exécuter |
+| Résilience | `docs/incident_runbook.md`, `docs/deployment_decision.md`, `evidence/resilience_*.json` | **OK sous conditions** | Panne et reprise Ollama prouvées localement ; ajouter des alertes permanentes pour la production |
 | Modèles payants écartés | Section dédiée du rapport et du one-pager | **OK** | Grok/GPT/Claude/Gemini sont identifiés comme options cloud payantes |
 | Limites matérielles | Section choix des modèles | **OK** | 7,75 Go RAM, i5-1135G7, MX350 2 Go documentés |
 | Contributions individuelles | Rapport et one-pager | **OK** | Travail individuel indiqué |

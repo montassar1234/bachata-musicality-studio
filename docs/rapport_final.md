@@ -216,7 +216,7 @@ L’interface est accessible sur `http://127.0.0.1:5173`. Les endpoints `/health
 
 ### Gaps d’industrialisation
 
-Il n’y a pas encore de Docker Compose, de CI distante, de base de données persistante, de dashboard LLMOps, d’alerte automatique déclenchée, ni de panne Ollama simulée avec preuve avant/après. La décision est donc **GO sous conditions** pour un POC local et **NO-GO** pour une exposition publique.
+Il n’y a pas encore de Docker Compose, de CI distante, de base de données persistante, de dashboard LLMOps ni d’alerte automatique déclenchée. Une panne Ollama a été simulée avec preuve avant/après dans `evidence/resilience_before.json`, `evidence/resilience_during_outage.json` et `evidence/resilience_after.json`. La décision est donc **GO sous conditions** pour un POC local et **NO-GO** pour une exposition publique.
 
 ## 8. Business case et ROI
 
@@ -251,7 +251,7 @@ Conditions restantes :
 
 1. ajouter un jeu réel annoté par des experts et au moins dix cas Multi-LLM indépendants ;
 2. répéter énergie/CO2e sur plusieurs passages et compléter les tokens/coûts si une API distante est testée ;
-3. ajouter CI, dashboard minimal, panne contrôlée et preuve de reprise ;
-4. renseigner le dépôt GitHub et la contribution individuelle dans le mail final.
+3. ajouter CI, dashboard minimal et alertes permanentes ;
+4. renseigner la contribution individuelle dans le mail final.
 
 La solution est démontrable et reproductible sur poste local, mais les résultats actuels ne doivent pas être présentés comme une classification musicale générale ni comme un ROI observé.

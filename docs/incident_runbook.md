@@ -24,4 +24,4 @@
 
 ## Reprise et preuve
 
-Après correction, conserver : statut `/healthz`, statut `/readyz`, `X-Trace-Id`, commande, modèle, latence et résultat. Le test de panne contrôlée Ollama n’a pas encore été exécuté dans ce dépôt ; il est identifié comme action restante et ne doit pas être présenté comme mesuré.
+Après correction, conserver : statut `/healthz`, statut `/readyz`, `X-Trace-Id`, commande, modèle, latence et résultat. Le test contrôlé du 18 décembre 2026 a arrêté Ollama (PID documentés), conservé `/healthz=200` et `/readyz=503`, puis relancé Ollama avec retour de `/readyz=200`. Les preuves sont `evidence/resilience_before.json`, `evidence/resilience_during_outage.json` et `evidence/resilience_after.json`.

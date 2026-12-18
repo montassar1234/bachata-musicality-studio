@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-18T17:27:35.1457276+01:00",
+  "healthz": {
+    "body": "{\"status\":\"ok\",\"service\":\"bachata-musicality-api\"}",
+    "status_code": 200
+  },
+  "readyz": {
+    "body": "{\"status\":\"ready\",\"models\":[\"qwen3:0.6b\",\"qwen3:1.7b\"],\"llm_check\":\"reachable\"}",
+    "status_code": 200
+  },
+  "ollama_tags": {
+    "reachable": true,
+    "status_code": 200
+  },
+  "ollama_processes": [
+    {
+      "Id": 12660,
+      "ProcessName": "ollama",
+      "Path": "C:\\Users\\monta\\AppData\\Local\\Programs\\Ollama\\ollama.exe"
+    }
+  ]
+}

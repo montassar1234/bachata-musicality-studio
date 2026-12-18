@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-12-18T17:27:03.8343506+01:00",
+  "stopped_pids": [
+    2928,
+    17716
+  ],
+  "healthz": {
+    "body": "{\"status\":\"ok\",\"service\":\"bachata-musicality-api\"}",
+    "status_code": 200
+  },
+  "readyz": {
+    "error": "Response status code does not indicate success: 503 (Service Unavailable).",
+    "status_code": 503
+  }
+}

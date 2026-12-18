@@ -21,7 +21,7 @@ flowchart LR
 | Fonctionnel | vraie génération + modèle déclaré | `/healthz` 200, génération 16 s, trace HTTP | `evidence/smoke.json` | OK |
 | Readiness LLM | Ollama joignable | `/readyz` 200, `llm_check=reachable` lors du test | commande du 18/12/2026 | OK local |
 | Capacité | deux paliers sans erreur | 4/4 puis 6/6, p95 255,7 puis 875,2 ms | `outputs/load_bachata_api.csv` | GO sous conditions |
-| Fiabilité | panne et reprise prouvées | non exécuté sur Ollama | ND | À tester |
+| Fiabilité | panne et reprise prouvées | `/healthz=200`, `/readyz=503` pendant l’arrêt, puis `/readyz=200` après relance | `evidence/resilience_*.json` | OK local |
 | Qualité Multi-LLM | au moins 10 cas communs | 3 questions + 1 cascade tempo archivées | `experiments/results_multi/` | À compléter |
 | Green AI | énergie et CO2e sourcés | CodeCarbon local sur six opérations, un passage par opération | `experiments/results_multi/energy_co2e.csv` | GO sous conditions |
 | Sécurité | Ollama non exposé, pas de secret | écoute locale et dépôt sans clé | configuration locale | OK POC |
@@ -30,10 +30,10 @@ flowchart LR
 ## Décision
 
 **GO sous conditions** pour démonstration et expérimentation académique locale.  
-**NO-GO** pour publication Internet ou usage décisionnel tant que l’authentification, les quotas, le stockage, l’observabilité, la panne contrôlée et le benchmark indépendant ne sont pas ajoutés.
+**NO-GO** pour publication Internet ou usage décisionnel tant que l’authentification, les quotas, le stockage, l’observabilité permanente et le benchmark indépendant ne sont pas ajoutés.
 
 ## Trois actions restantes
 
 1. ajouter 10 cas réels annotés et comparer mono-0.6B, mono-1.7B, cascade ;
 2. compléter les compteurs tokens/coûts cloud si une API distante est testée ;
-3. ajouter CI, dashboard, alertes et test de reprise Ollama.
+3. ajouter CI, dashboard et alertes permanentes ; la reprise Ollama est désormais prouvée localement.
