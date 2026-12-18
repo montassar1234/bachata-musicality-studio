@@ -1,0 +1,60 @@
+{
+  "cas": [
+    {
+      "id": "rythme",
+      "question": "Compare le motif avant et après la transition. Y a-t-il un changement ?",
+      "attendu": "Décrire le motif avant et après ; ils peuvent être différents ou rester identiques.",
+      "validation": "rythme",
+      "appels": [
+        {
+          "modele": "qwen3:0.6b",
+          "reponse": "Le droit et le majao different en termes de longueur des grattements joués : le droit utilise des grattements courts sur les temps et entre les temps, tandis que le majao utilise des grattements plus longs sur les temps principaux. Il y a un changement entre le motif droit et le majao, ce qui permet de comparer le motif avant et après la transition.\n\nRéférence documentaire fournie : Joan Soriano et ses musiciens, Bachata Breakdown En Vivo, iASO Records\nhttps://iasorecords.com/release/bachata-breakdown-en-vivo",
+          "controle_valide": true,
+          "erreur": null,
+          "duree_secondes": 1.65
+        }
+      ],
+      "modele_retenu": "qwen3:0.6b",
+      "appels_utilises": 1,
+      "cascade_statut": "réponse validée"
+    },
+    {
+      "id": "transition",
+      "question": "À quel moment le changement programmé se produit-il dans le clip ?",
+      "attendu": "Le changement programmé se produit à 8 secondes.",
+      "validation": "transition",
+      "appels": [
+        {
+          "modele": "qwen3:0.6b",
+          "reponse": "Le changement programmé se produit à 8 secondes dans le clip, en utilisant le terme \"derecho\" pour décrire le motif.\n\nRéférence documentaire fournie : Joan Soriano et ses musiciens, Bachata Breakdown En Vivo, iASO Records\nhttps://iasorecords.com/release/bachata-breakdown-en-vivo",
+          "controle_valide": true,
+          "erreur": null,
+          "duree_secondes": 0.61
+        }
+      ],
+      "modele_retenu": "qwen3:0.6b",
+      "appels_utilises": 1,
+      "cascade_statut": "réponse validée"
+    },
+    {
+      "id": "motif",
+      "question": "Quel élément rythmique change dans le clip ?",
+      "attendu": "Le motif ou l'intensité de la güira change, pas le tempo.",
+      "validation": "motif",
+      "appels": [
+        {
+          "modele": "qwen3:0.6b",
+          "reponse": "Le clip change le motif de la güira, qui joue des grattements courts sur les temps et entre les temps, en comparant le droit et le majao.\n\nRéférence documentaire fournie : Joan Soriano et ses musiciens, Bachata Breakdown En Vivo, iASO Records\nhttps://iasorecords.com/release/bachata-breakdown-en-vivo",
+          "controle_valide": true,
+          "erreur": null,
+          "duree_secondes": 0.67
+        }
+      ],
+      "modele_retenu": "qwen3:0.6b",
+      "appels_utilises": 1,
+      "cascade_statut": "réponse validée"
+    }
+  ],
+  "strategie": "Le modèle qwen3:1.7b est appelé uniquement si qwen3:0.6b échoue au contrôle.",
+  "limite": "Les règles sont spécifiques à ces trois questions et ne remplacent pas une évaluation générale."
+}

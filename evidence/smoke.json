@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-18",
+  "environment": "Windows local, Python 3.12, FastAPI/Uvicorn, Ollama local",
+  "trace_id": "9f04e1434de54621b9f5896767413b91",
+  "healthz": {
+    "status_code": 200,
+    "body": {
+      "status": "ok",
+      "service": "bachata-musicality-api"
+    }
+  },
+  "readyz": {
+    "status_code": 200,
+    "body": {
+      "status": "ready",
+      "models": ["qwen3:0.6b", "qwen3:1.7b"],
+      "llm_check": "reachable"
+    }
+  },
+  "generate_exercise": {
+    "status_code": 200,
+    "scenario": "Derecho → Majao",
+    "duration_seconds": 16.0,
+    "marker_seconds": 8.0,
+    "bpm": 120,
+    "bongo": true,
+    "latency_ms": 306.7
+  },
+  "interpretation": "Inférence et génération locales réellement exécutées. Le trace_id est celui du header X-Trace-Id de la requête healthz ; la génération conserve aussi un exercise_id.",
+  "limits": ["Pas de dashboard permanent", "Pas de mesure énergie/CO2e", "Pas de panne Ollama contrôlée dans cette preuve"]
+}

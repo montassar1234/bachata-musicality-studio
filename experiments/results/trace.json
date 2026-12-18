@@ -1,0 +1,34 @@
+{
+  "protocol": "bachata-guira-c3-forward-v1",
+  "model": "DDPM forward q_sample",
+  "learned_checkpoint": null,
+  "condition": "tempo et position de transition du clip à règles",
+  "schedule": {
+    "steps": 1000,
+    "beta_start": 0.0001,
+    "beta_end": 0.02
+  },
+  "variants": {
+    "B0": 0,
+    "G1-A": 15,
+    "G1-B": 200
+  },
+  "seed": "G1-A et G1-B partagent le même bruit gaussien, via la graine de chaque cas.",
+  "detector": {
+    "correlation_min": 0.35,
+    "pattern_min": 0.75,
+    "template_stride": 8,
+    "boundaries": "4 temps par mesure",
+    "clip_bars": 8
+  },
+  "sample_rate": 44100,
+  "cases_sha256": "d7eac19d12152bcf6c356d874a35a437821bdf95085cc3873a1e774b04ede165",
+  "source_sha256": "0941f0ade46139af8cc112ef8cc6595fa2d45bb74e7c8b883cf85020ba633243",
+  "runtime": {
+    "python": "3.12.14",
+    "system": "Windows",
+    "device": "CPU"
+  },
+  "timing": "Mesuré. Montage seul pour B0. Montage, bruit et q_sample pour G1. Hors métriques et exports.",
+  "snr": "Calculé sur le signal flottant, avant atténuation éventuelle de l’export WAV."
+}

@@ -1,0 +1,32 @@
+{
+  "model": "DDPM conditionnel à régressions linéaires v1",
+  "representation": "Deux gains par temps. Rôle musical donné pour chaque gain.",
+  "training_seed": 2301,
+  "training_values_per_role": 384,
+  "training_distributions": {
+    "derecho_temps": [
+      0.78,
+      0.1
+    ],
+    "derecho_contretemps": [
+      0.65,
+      0.12
+    ],
+    "majao_temps": [
+      0.81,
+      0.1
+    ],
+    "majao_contretemps": [
+      0.014,
+      0.01
+    ]
+  },
+  "reverse_steps": 128,
+  "beta_start": 0.0005,
+  "beta_end": 0.12,
+  "alpha_bar_T": 0.0003217276415005523,
+  "silence_gate": 0.05,
+  "fit_ms": 187.2,
+  "python": "3.12.14",
+  "device": "CPU"
+}

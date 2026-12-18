@@ -1,0 +1,1148 @@
+{
+  "date_utc": "2026-12-18T14:21:42.541429+00:00",
+  "protocol": "12 cas synthétiques ; contexte structuré ; mêmes prompts et paramètres ; passages groupés par modèle ; JSON exact ; préchauffage exclu",
+  "models": [
+    "qwen3:0.6b",
+    "gemma3:1b",
+    "deepseek-r1:1.5b",
+    "llama3.2:1b",
+    "qwen3:1.7b"
+  ],
+  "warmups_s": {
+    "qwen3:0.6b": 14.171,
+    "gemma3:1b": 14.898,
+    "deepseek-r1:1.5b": 30.887,
+    "llama3.2:1b": 29.924,
+    "qwen3:1.7b": 26.728
+  },
+  "summary": {
+    "qwen3:0.6b": {
+      "correct": 0,
+      "n": 12,
+      "mean_s": 4.55,
+      "median_s": 4.569,
+      "p95_s": 5.025,
+      "output_tokens": 990
+    },
+    "gemma3:1b": {
+      "correct": 0,
+      "n": 12,
+      "mean_s": 5.578,
+      "median_s": 5.028,
+      "p95_s": 8.752,
+      "output_tokens": 1225
+    },
+    "deepseek-r1:1.5b": {
+      "correct": 0,
+      "n": 12,
+      "mean_s": 8.967,
+      "median_s": 8.63,
+      "p95_s": 10.16,
+      "output_tokens": 1920
+    },
+    "llama3.2:1b": {
+      "correct": 0,
+      "n": 12,
+      "mean_s": 6.822,
+      "median_s": 6.641,
+      "p95_s": 8.261,
+      "output_tokens": 1210
+    },
+    "qwen3:1.7b": {
+      "correct": 0,
+      "n": 12,
+      "mean_s": 9.329,
+      "median_s": 8.491,
+      "p95_s": 12.396,
+      "output_tokens": 1074
+    }
+  },
+  "rows": [
+    {
+      "case_id": "A01",
+      "model": "qwen3:0.6b",
+      "expected": {
+        "avant": "derecho",
+        "apres": "majao",
+        "changement": true,
+        "moment_s": 8,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": false,\n  \"explication\": \"Le clip montre une stabilité du tempo. Les motifs sont identiques, donc changement=false. Le changement de motif est à 8 secondes.\"\n}",
+      "correct": false,
+      "error": "avant, apres, changement, moment_s",
+      "latency_s": 4.863,
+      "prompt_tokens": 185,
+      "output_tokens": 79,
+      "ollama_total_ns": 4858550400
+    },
+    {
+      "case_id": "A02",
+      "model": "qwen3:0.6b",
+      "expected": {
+        "avant": "majao",
+        "apres": "derecho",
+        "changement": true,
+        "moment_s": 12,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": false,\n  \"apres\": false,\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": false,\n  \"explication\": \"Le clip montre une stabilité du tempo. Les motifs sont identiques, donc changement=false. Le changement de motif se produit à 12 secondes.\"\n}",
+      "correct": false,
+      "error": "avant, apres, changement, moment_s",
+      "latency_s": 4.962,
+      "prompt_tokens": 186,
+      "output_tokens": 81,
+      "ollama_total_ns": 4957659900
+    },
+    {
+      "case_id": "A03",
+      "model": "qwen3:0.6b",
+      "expected": {
+        "avant": "derecho",
+        "apres": "derecho",
+        "changement": false,
+        "moment_s": null,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": false,\n  \"explication\": \"Le clip a été analysé avec un tempo stable. Les motifs sont identiques, donc aucun changement de motif ou de tempo est détecté.\"\n}",
+      "correct": false,
+      "error": "avant, apres",
+      "latency_s": 5.025,
+      "prompt_tokens": 184,
+      "output_tokens": 76,
+      "ollama_total_ns": 5019843000
+    },
+    {
+      "case_id": "A04",
+      "model": "qwen3:0.6b",
+      "expected": {
+        "avant": "majao",
+        "apres": "majao",
+        "changement": false,
+        "moment_s": null,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": false,\n  \"apres\": false,\n  \"changement\": null,\n  \"moment_s\": null,\n  \"tempo_change\": false,\n  \"explication\": \"Le clip a un tempo stable. Les motifs sont identiques, donc aucun changement de motif détecté. Le changement de tempo est également absent.\"\n}",
+      "correct": false,
+      "error": "avant, apres, changement",
+      "latency_s": 6.724,
+      "prompt_tokens": 184,
+      "output_tokens": 77,
+      "ollama_total_ns": 6714397200
+    },
+    {
+      "case_id": "A05",
+      "model": "qwen3:0.6b",
+      "expected": {
+        "avant": "derecho",
+        "apres": "mambo",
+        "changement": true,
+        "moment_s": 6,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": false,\n  \"explication\": \"Le clip montre une transition de tempo stable entre le güira avant (derecho) et le güira après (mambo). Le changement de motif est observé à 6 secondes.\"\n}",
+      "correct": false,
+      "error": "avant, apres, changement, moment_s",
+      "latency_s": 4.69,
+      "prompt_tokens": 185,
+      "output_tokens": 88,
+      "ollama_total_ns": 4684580600
+    },
+    {
+      "case_id": "A06",
+      "model": "qwen3:0.6b",
+      "expected": {
+        "avant": "mambo",
+        "apres": "derecho",
+        "changement": true,
+        "moment_s": 10,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": false,\n  \"explication\": \"Le clip montre une transition de tempo stable entre le mambo et le derecho. Le changement de motif est à 10 secondes.\"\n}",
+      "correct": false,
+      "error": "avant, apres, changement, moment_s",
+      "latency_s": 3.55,
+      "prompt_tokens": 186,
+      "output_tokens": 76,
+      "ollama_total_ns": 3546276400
+    },
+    {
+      "case_id": "A07",
+      "model": "qwen3:0.6b",
+      "expected": {
+        "avant": "majao",
+        "apres": "mambo",
+        "changement": true,
+        "moment_s": 8,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": false,\n  \"apres\": false,\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": false,\n  \"explication\": \"Le clip montre une transition de tempo stable entre la güira avant (majao) et la güira après (mambo). Le changement de motif est observé à 8 secondes.\"\n}",
+      "correct": false,
+      "error": "avant, apres, changement, moment_s",
+      "latency_s": 4.447,
+      "prompt_tokens": 185,
+      "output_tokens": 87,
+      "ollama_total_ns": 4443170600
+    },
+    {
+      "case_id": "A08",
+      "model": "qwen3:0.6b",
+      "expected": {
+        "avant": "mambo",
+        "apres": "majao",
+        "changement": true,
+        "moment_s": 14,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": false,\n  \"explication\": \"Le clip montre une transition de tempo stable entre le mambo et le majao. Le changement de motif est observé à 14 secondes.\"\n}",
+      "correct": false,
+      "error": "avant, apres, changement, moment_s",
+      "latency_s": 3.685,
+      "prompt_tokens": 186,
+      "output_tokens": 78,
+      "ollama_total_ns": 3680834100
+    },
+    {
+      "case_id": "A09",
+      "model": "qwen3:0.6b",
+      "expected": {
+        "avant": null,
+        "apres": null,
+        "changement": null,
+        "moment_s": null,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": false,\n  \"explication\": \"Le clip a un tempo stable. Les motifs de güira avant et après le repère sont inconnus, ce qui indique que les changements ne sont pas validés. Aucun motif distinct n'a été détecté.\"\n}",
+      "correct": false,
+      "error": "changement",
+      "latency_s": 4.261,
+      "prompt_tokens": 186,
+      "output_tokens": 94,
+      "ollama_total_ns": 4256829900
+    },
+    {
+      "case_id": "A10",
+      "model": "qwen3:0.6b",
+      "expected": {
+        "avant": "derecho",
+        "apres": "majao",
+        "changement": true,
+        "moment_s": 4,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": false,\n  \"explication\": \"Le clip montre une stabilité du tempo. Les motifs sont identiques, donc changement=false. Le changement de motif est à 4 secondes.\"\n}",
+      "correct": false,
+      "error": "avant, apres, changement, moment_s",
+      "latency_s": 3.539,
+      "prompt_tokens": 185,
+      "output_tokens": 79,
+      "ollama_total_ns": 3535137000
+    },
+    {
+      "case_id": "A11",
+      "model": "qwen3:0.6b",
+      "expected": {
+        "avant": "majao",
+        "apres": "derecho",
+        "changement": true,
+        "moment_s": 16,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": false,\n  \"apres\": false,\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": false,\n  \"explication\": \"Le clip montre une stabilité du tempo. Les motifs sont identiques, donc changement=false. Le changement de motif se produit à 16 secondes.\"\n}",
+      "correct": false,
+      "error": "avant, apres, changement, moment_s",
+      "latency_s": 4.002,
+      "prompt_tokens": 186,
+      "output_tokens": 81,
+      "ollama_total_ns": 3987105800
+    },
+    {
+      "case_id": "A12",
+      "model": "qwen3:0.6b",
+      "expected": {
+        "avant": null,
+        "apres": null,
+        "changement": null,
+        "moment_s": null,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": false,\n  \"explication\": \"Le clip a un tempo stable. Les motifs de güira avant et après le repère sont inconnus, ce qui indique que les changements ne sont pas validés. Aucun motif distinct n'a été détecté.\"\n}",
+      "correct": false,
+      "error": "changement",
+      "latency_s": 4.848,
+      "prompt_tokens": 186,
+      "output_tokens": 94,
+      "ollama_total_ns": 4843273400
+    },
+    {
+      "case_id": "A01",
+      "model": "gemma3:1b",
+      "expected": {
+        "avant": "derecho",
+        "apres": "majao",
+        "changement": true,
+        "moment_s": 8,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"Güira\",\n  \"after\": \"Majao\",\n  \"changement\": true,\n  \"moment_s\": \"8\",\n  \"tempo_change\": true,\n  \"explication\": \"Le clip change de motif de la séquence Güira vers Majao. Le changement de motif est clairement visible et est de 8 secondes.\"\n}",
+      "correct": false,
+      "error": "avant, apres, moment_s, tempo_change",
+      "latency_s": 4.447,
+      "prompt_tokens": 165,
+      "output_tokens": 86,
+      "ollama_total_ns": 4443701500
+    },
+    {
+      "case_id": "A02",
+      "model": "gemma3:1b",
+      "expected": {
+        "avant": "majao",
+        "apres": "derecho",
+        "changement": true,
+        "moment_s": 12,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"Gira\",\n  \"apres\": \"Derecho\",\n  \"changement\": true,\n  \"moment_s\": \"12 secondes\",\n  \"tempo_change\": true,\n  \"explication\": \"Le clip change de motif de la Gira vers le Derecho, ce qui indique un changement de rythme. Le changement de motif est clairement visible et est de 12 secondes.\"\n}",
+      "correct": false,
+      "error": "avant, apres, moment_s, tempo_change",
+      "latency_s": 4.921,
+      "prompt_tokens": 166,
+      "output_tokens": 96,
+      "ollama_total_ns": 4917861800
+    },
+    {
+      "case_id": "A03",
+      "model": "gemma3:1b",
+      "expected": {
+        "avant": "derecho",
+        "apres": "derecho",
+        "changement": false,
+        "moment_s": null,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"güira droit\",\n  \"apres\": \"güira droit\",\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": false,\n  \"explication\": \"Le clip est un mouvement droit, stable, sans changement de motif. Le tempo est constant.\"\n}",
+      "correct": false,
+      "error": "avant, apres",
+      "latency_s": 3.815,
+      "prompt_tokens": 164,
+      "output_tokens": 77,
+      "ollama_total_ns": 3812175100
+    },
+    {
+      "case_id": "A04",
+      "model": "gemma3:1b",
+      "expected": {
+        "avant": "majao",
+        "apres": "majao",
+        "changement": false,
+        "moment_s": null,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"Guerra avant=Majoa, Guerra après=Majoo\",\n  \" apres\": \"Guerra avant=Majoo, Guerra après=Majoo\",\n  \"changement\": false,\n  \"tempo_change\": false,\n  \"moment_s\": null,\n  \"explication\": \"Le clip est stable en termes de tempo. Il y a une transition entre Guerra et Majoo, puis une transition entre Majoo et Majoo. Il n'y a pas de motif de changement, donc le tempo reste le même.\"\n}",
+      "correct": false,
+      "error": "avant, apres",
+      "latency_s": 6.247,
+      "prompt_tokens": 164,
+      "output_tokens": 130,
+      "ollama_total_ns": 6244332400
+    },
+    {
+      "case_id": "A05",
+      "model": "gemma3:1b",
+      "expected": {
+        "avant": "derecho",
+        "apres": "mambo",
+        "changement": true,
+        "moment_s": 6,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"güira droit\",\n  \"after\": \"mambo\",\n  \"changement\": true,\n  \"moment_s\": \"6 secondes\",\n  \"explication\": \"Le clip change de motif de la droite à du droit à 6 secondes.  Le changement de motif est clairement visible.\"\n}",
+      "correct": false,
+      "error": "avant, apres, moment_s, tempo_change",
+      "latency_s": 3.776,
+      "prompt_tokens": 165,
+      "output_tokens": 74,
+      "ollama_total_ns": 3773873600
+    },
+    {
+      "case_id": "A06",
+      "model": "gemma3:1b",
+      "expected": {
+        "avant": "mambo",
+        "apres": "derecho",
+        "changement": true,
+        "moment_s": 10,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"mambo\",\n  \"after\": \"derecho\",\n  \"changement\": true,\n  \"moment_s\": null,\n  \"tempo_change\": true,\n  \"explication\": \"Le clip change de motif de 10 secondes. Le motif précédent était 'mambo' et le motif suivant était 'derecho'.  Le changement de motif est un changement de rythme, et le tempo reste stable.\"\n}",
+      "correct": false,
+      "error": "apres, moment_s, tempo_change",
+      "latency_s": 5.625,
+      "prompt_tokens": 166,
+      "output_tokens": 100,
+      "ollama_total_ns": 5621436100
+    },
+    {
+      "case_id": "A07",
+      "model": "gemma3:1b",
+      "expected": {
+        "avant": "majao",
+        "apres": "mambo",
+        "changement": true,
+        "moment_s": 8,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"Gigua avant=Mambo\",\n  \"after\": \"Mambo après=Gigua\",\n  \"changement\": true,\n  \"moment_s\": \"8 secondes\",\n  \"explication\": \"Le clip change de motif entre Gigua et Mambo. Le changement de motif est à 8 secondes, ce qui indique une transition entre les deux mouvements.\"\n}",
+      "correct": false,
+      "error": "avant, apres, moment_s, tempo_change",
+      "latency_s": 4.612,
+      "prompt_tokens": 165,
+      "output_tokens": 88,
+      "ollama_total_ns": 4608883700
+    },
+    {
+      "case_id": "A08",
+      "model": "gemma3:1b",
+      "expected": {
+        "avant": "mambo",
+        "apres": "majao",
+        "changement": true,
+        "moment_s": 14,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"mambo\",\n  \"after\": \"majao\",\n  \"changement\": true,\n  \"moment_s\": null,\n  \"tempo_change\": true,\n  \"explication\": \"Le clip change de motif entre 14 secondes. Le motif initial est 'mambo' et le motif final est 'majao'.  Le changement de motif est un changement de rythme, et le tempo est stable.\"\n}",
+      "correct": false,
+      "error": "apres, moment_s, tempo_change",
+      "latency_s": 5.135,
+      "prompt_tokens": 166,
+      "output_tokens": 100,
+      "ollama_total_ns": 5132342600
+    },
+    {
+      "case_id": "A09",
+      "model": "gemma3:1b",
+      "expected": {
+        "avant": null,
+        "apres": null,
+        "changement": null,
+        "moment_s": null,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"le clip est un enregistrement de bachata\",\n  \"apres\": \"le clip est un enregistrement de bachata\",\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": false,\n  \"explication\": \"Les mesures du clip sont stables, ce qui suggère qu'il s'agit d'une bachata. Les motifs de güira avant et après le repère sont inconnus, ce qui signifie qu'il n'y a pas de changement notable dans le rythme ou la structure de la bachata.\"\n}",
+      "correct": false,
+      "error": "avant, apres, changement",
+      "latency_s": 8.752,
+      "prompt_tokens": 167,
+      "output_tokens": 133,
+      "ollama_total_ns": 8748091500
+    },
+    {
+      "case_id": "A10",
+      "model": "gemma3:1b",
+      "expected": {
+        "avant": "derecho",
+        "apres": "majao",
+        "changement": true,
+        "moment_s": 4,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"Güira\",\n  \"apres\": \"Majao\",\n  \"changement\": true,\n  \"moment_s\": null,\n  \"tempo_change\": false,\n  \"explication\": \"Le clip change de motif de la séquence Güira vers Majao. Le changement de motif est clairement visible, ce qui indique un changement de rythme.\"\n}",
+      "correct": false,
+      "error": "avant, apres, moment_s",
+      "latency_s": 4.601,
+      "prompt_tokens": 165,
+      "output_tokens": 88,
+      "ollama_total_ns": 4598609000
+    },
+    {
+      "case_id": "A11",
+      "model": "gemma3:1b",
+      "expected": {
+        "avant": "majao",
+        "apres": "derecho",
+        "changement": true,
+        "moment_s": 16,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"Gira\",\n  \"apres\": \"Derecho\",\n  \"changement\": true,\n  \"moment_s\": \"16 secondes\",\n  \"tempo_change\": true,\n  \"explication\": \"Le clip change de motif de la Gira vers le Derecho. Le changement de motif est clairement visible, et le tempo reste stable pendant toute la durée du clip.\"\n}",
+      "correct": false,
+      "error": "avant, apres, moment_s, tempo_change",
+      "latency_s": 5.826,
+      "prompt_tokens": 166,
+      "output_tokens": 93,
+      "ollama_total_ns": 5823996600
+    },
+    {
+      "case_id": "A12",
+      "model": "gemma3:1b",
+      "expected": {
+        "avant": null,
+        "apres": null,
+        "changement": null,
+        "moment_s": null,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"le clip est un enregistrement de bachata\",\n  \"apres\": \"le clip est un enregistrement de bachata\",\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": false,\n  \"explication\": \"Les mesures du clip sont stables, ce qui suggère qu'il s'agit d'une bachata qui est maintenue à un rythme constant. Les motifs de güira avant et après le repère sont inconnus, ce qui signifie qu'il n'y a pas de changement notable dans la structure rythmique ou mélodique du mouvement.  Le tempo est stable, ce qui indique qu'il n'y a pas de changement de tempo",
+      "correct": false,
+      "error": "JSON invalide",
+      "latency_s": 9.184,
+      "prompt_tokens": 167,
+      "output_tokens": 160,
+      "ollama_total_ns": 9170286800
+    },
+    {
+      "case_id": "A01",
+      "model": "deepseek-r1:1.5b",
+      "expected": {
+        "avant": "derecho",
+        "apres": "majao",
+        "changement": true,
+        "moment_s": 8,
+        "tempo_change": false
+      },
+      "answer": "",
+      "correct": false,
+      "error": "JSON invalide",
+      "latency_s": 9.458,
+      "prompt_tokens": 167,
+      "output_tokens": 160,
+      "ollama_total_ns": 9447986600
+    },
+    {
+      "case_id": "A02",
+      "model": "deepseek-r1:1.5b",
+      "expected": {
+        "avant": "majao",
+        "apres": "derecho",
+        "changement": true,
+        "moment_s": 12,
+        "tempo_change": false
+      },
+      "answer": "",
+      "correct": false,
+      "error": "JSON invalide",
+      "latency_s": 8.269,
+      "prompt_tokens": 168,
+      "output_tokens": 160,
+      "ollama_total_ns": 8266590100
+    },
+    {
+      "case_id": "A03",
+      "model": "deepseek-r1:1.5b",
+      "expected": {
+        "avant": "derecho",
+        "apres": "derecho",
+        "changement": false,
+        "moment_s": null,
+        "tempo_change": false
+      },
+      "answer": "",
+      "correct": false,
+      "error": "JSON invalide",
+      "latency_s": 8.059,
+      "prompt_tokens": 166,
+      "output_tokens": 160,
+      "ollama_total_ns": 8056367400
+    },
+    {
+      "case_id": "A04",
+      "model": "deepseek-r1:1.5b",
+      "expected": {
+        "avant": "majao",
+        "apres": "majao",
+        "changement": false,
+        "moment_s": null,
+        "tempo_change": false
+      },
+      "answer": "",
+      "correct": false,
+      "error": "JSON invalide",
+      "latency_s": 8.703,
+      "prompt_tokens": 166,
+      "output_tokens": 160,
+      "ollama_total_ns": 8700998500
+    },
+    {
+      "case_id": "A05",
+      "model": "deepseek-r1:1.5b",
+      "expected": {
+        "avant": "derecho",
+        "apres": "mambo",
+        "changement": true,
+        "moment_s": 6,
+        "tempo_change": false
+      },
+      "answer": "",
+      "correct": false,
+      "error": "JSON invalide",
+      "latency_s": 8.282,
+      "prompt_tokens": 167,
+      "output_tokens": 160,
+      "ollama_total_ns": 8279322300
+    },
+    {
+      "case_id": "A06",
+      "model": "deepseek-r1:1.5b",
+      "expected": {
+        "avant": "mambo",
+        "apres": "derecho",
+        "changement": true,
+        "moment_s": 10,
+        "tempo_change": false
+      },
+      "answer": "",
+      "correct": false,
+      "error": "JSON invalide",
+      "latency_s": 8.154,
+      "prompt_tokens": 168,
+      "output_tokens": 160,
+      "ollama_total_ns": 8150520900
+    },
+    {
+      "case_id": "A07",
+      "model": "deepseek-r1:1.5b",
+      "expected": {
+        "avant": "majao",
+        "apres": "mambo",
+        "changement": true,
+        "moment_s": 8,
+        "tempo_change": false
+      },
+      "answer": "",
+      "correct": false,
+      "error": "JSON invalide",
+      "latency_s": 7.792,
+      "prompt_tokens": 167,
+      "output_tokens": 160,
+      "ollama_total_ns": 7789574400
+    },
+    {
+      "case_id": "A08",
+      "model": "deepseek-r1:1.5b",
+      "expected": {
+        "avant": "mambo",
+        "apres": "majao",
+        "changement": true,
+        "moment_s": 14,
+        "tempo_change": false
+      },
+      "answer": "",
+      "correct": false,
+      "error": "JSON invalide",
+      "latency_s": 9.833,
+      "prompt_tokens": 168,
+      "output_tokens": 160,
+      "ollama_total_ns": 9830091600
+    },
+    {
+      "case_id": "A09",
+      "model": "deepseek-r1:1.5b",
+      "expected": {
+        "avant": null,
+        "apres": null,
+        "changement": null,
+        "moment_s": null,
+        "tempo_change": false
+      },
+      "answer": "",
+      "correct": false,
+      "error": "JSON invalide",
+      "latency_s": 11.633,
+      "prompt_tokens": 168,
+      "output_tokens": 160,
+      "ollama_total_ns": 11631495700
+    },
+    {
+      "case_id": "A10",
+      "model": "deepseek-r1:1.5b",
+      "expected": {
+        "avant": "derecho",
+        "apres": "majao",
+        "changement": true,
+        "moment_s": 4,
+        "tempo_change": false
+      },
+      "answer": "",
+      "correct": false,
+      "error": "JSON invalide",
+      "latency_s": 10.16,
+      "prompt_tokens": 167,
+      "output_tokens": 160,
+      "ollama_total_ns": 10156033600
+    },
+    {
+      "case_id": "A11",
+      "model": "deepseek-r1:1.5b",
+      "expected": {
+        "avant": "majao",
+        "apres": "derecho",
+        "changement": true,
+        "moment_s": 16,
+        "tempo_change": false
+      },
+      "answer": "",
+      "correct": false,
+      "error": "JSON invalide",
+      "latency_s": 8.608,
+      "prompt_tokens": 168,
+      "output_tokens": 160,
+      "ollama_total_ns": 8603752500
+    },
+    {
+      "case_id": "A12",
+      "model": "deepseek-r1:1.5b",
+      "expected": {
+        "avant": null,
+        "apres": null,
+        "changement": null,
+        "moment_s": null,
+        "tempo_change": false
+      },
+      "answer": "",
+      "correct": false,
+      "error": "JSON invalide",
+      "latency_s": 8.651,
+      "prompt_tokens": 168,
+      "output_tokens": 160,
+      "ollama_total_ns": 8647482500
+    },
+    {
+      "case_id": "A01",
+      "model": "llama3.2:1b",
+      "expected": {
+        "avant": "derecho",
+        "apres": "majao",
+        "changement": true,
+        "moment_s": 8,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": null,\n  \"moment_s\": null,\n  \"tempo_change\": null,\n  \"explication\": \"Le clip présente un motif de güira avec un changement de motif à 8 secondes. Le tempo reste stable à 120 BPM.\" }",
+      "correct": false,
+      "error": "avant, apres, changement, moment_s, tempo_change",
+      "latency_s": 5.907,
+      "prompt_tokens": 189,
+      "output_tokens": 75,
+      "ollama_total_ns": 5884926900
+    },
+    {
+      "case_id": "A02",
+      "model": "llama3.2:1b",
+      "expected": {
+        "avant": "majao",
+        "apres": "derecho",
+        "changement": true,
+        "moment_s": 12,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": null,\n  \"moment_s\": null,\n  \"tempo_change\": null,\n  \"explication\": \"Le clip présente un motif de 12 secondes, avec un changement de motif à 12 secondes. Le tempo reste stable, ce qui suggère que le rythme de la musique n'a pas changé. Cela suggère que le motif est le même, mais avec une nouvelle position ou une nouvelle façon de jouer.\" \n}",
+      "correct": false,
+      "error": "avant, apres, changement, moment_s, tempo_change",
+      "latency_s": 8.261,
+      "prompt_tokens": 189,
+      "output_tokens": 118,
+      "ollama_total_ns": 8256565700
+    },
+    {
+      "case_id": "A03",
+      "model": "llama3.2:1b",
+      "expected": {
+        "avant": "derecho",
+        "apres": "derecho",
+        "changement": false,
+        "moment_s": null,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": null,\n  \"explication\": \"Le clip présente un motif stable, sans aucun changement de motif détecté. Cela suggère que le rythme et la métrique du clip sont constants.\" }",
+      "correct": false,
+      "error": "avant, apres, tempo_change",
+      "latency_s": 5.669,
+      "prompt_tokens": 188,
+      "output_tokens": 83,
+      "ollama_total_ns": 5664213300
+    },
+    {
+      "case_id": "A04",
+      "model": "llama3.2:1b",
+      "expected": {
+        "avant": "majao",
+        "apres": "majao",
+        "changement": false,
+        "moment_s": null,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": null,\n  \"explication\": \"Le clip présente un motif stable, sans aucun changement de motif détecté. Cela suggère que le rythme et la métrique du clip sont constants.\" }",
+      "correct": false,
+      "error": "avant, apres, tempo_change",
+      "latency_s": 6.91,
+      "prompt_tokens": 188,
+      "output_tokens": 83,
+      "ollama_total_ns": 6906816700
+    },
+    {
+      "case_id": "A05",
+      "model": "llama3.2:1b",
+      "expected": {
+        "avant": "derecho",
+        "apres": "mambo",
+        "changement": true,
+        "moment_s": 6,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": null,\n  \"moment_s\": null,\n  \"tempo_change\": null,\n  \"explication\": \"Le clip présente un motif de güira avec un changement de motif à 6 secondes. Le tempo reste stable à 120 BPM.\" }",
+      "correct": false,
+      "error": "avant, apres, changement, moment_s, tempo_change",
+      "latency_s": 5.991,
+      "prompt_tokens": 189,
+      "output_tokens": 75,
+      "ollama_total_ns": 5986836800
+    },
+    {
+      "case_id": "A06",
+      "model": "llama3.2:1b",
+      "expected": {
+        "avant": "mambo",
+        "apres": "derecho",
+        "changement": true,
+        "moment_s": 10,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": null,\n  \"moment_s\": null,\n  \"tempo_change\": null,\n  \"explication\": \"Le clip présente un motif de güira qui change de motif à 10 secondes, ce qui suggère un changement de tempo. Cependant, il n'y a pas de changement de motif, ce qui suggère que le motif est identique. Le tempo stable du clip est également indiqué.\" }",
+      "correct": false,
+      "error": "avant, apres, changement, moment_s, tempo_change",
+      "latency_s": 6.589,
+      "prompt_tokens": 189,
+      "output_tokens": 112,
+      "ollama_total_ns": 6585667700
+    },
+    {
+      "case_id": "A07",
+      "model": "llama3.2:1b",
+      "expected": {
+        "avant": "majao",
+        "apres": "mambo",
+        "changement": true,
+        "moment_s": 8,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": null,\n  \"moment_s\": null,\n  \"tempo_change\": null,\n  \"explication\": \"Le clip présente un motif de güira qui change de motif à 8 secondes, ce qui suggère un changement de tempo. Cependant, il n'y a pas de changement de motif, ce qui suggère que le motif est identique. Le tempo reste stable.\" }",
+      "correct": false,
+      "error": "avant, apres, changement, moment_s, tempo_change",
+      "latency_s": 6.692,
+      "prompt_tokens": 189,
+      "output_tokens": 107,
+      "ollama_total_ns": 6669841200
+    },
+    {
+      "case_id": "A08",
+      "model": "llama3.2:1b",
+      "expected": {
+        "avant": "mambo",
+        "apres": "majao",
+        "changement": true,
+        "moment_s": 14,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": null,\n  \"moment_s\": null,\n  \"tempo_change\": null,\n  \"explication\": \"Le clip présente un motif de güira qui change de motif à 14 secondes, ce qui suggère un changement de rythme ou de style. Cela peut être lié à la différence de tempo ou à la variation de la structure musicale.\" }",
+      "correct": false,
+      "error": "avant, apres, changement, moment_s, tempo_change",
+      "latency_s": 6.197,
+      "prompt_tokens": 189,
+      "output_tokens": 102,
+      "ollama_total_ns": 6191695800
+    },
+    {
+      "case_id": "A09",
+      "model": "llama3.2:1b",
+      "expected": {
+        "avant": null,
+        "apres": null,
+        "changement": null,
+        "moment_s": null,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": null,\n  \"explication\": \"Les mesures du clip sont temporellement stables, ce qui signifie que le rythme et la métrique sont constantes. Les motifs de güira avant et après le repère sont inconnus, ce qui signifie qu'il n'y a pas de changement de motif. Cependant, il n'y a pas de changement de tempo, car le rythme est constant.\" }",
+      "correct": false,
+      "error": "changement, tempo_change",
+      "latency_s": 8.022,
+      "prompt_tokens": 190,
+      "output_tokens": 131,
+      "ollama_total_ns": 8018637600
+    },
+    {
+      "case_id": "A10",
+      "model": "llama3.2:1b",
+      "expected": {
+        "avant": "derecho",
+        "apres": "majao",
+        "changement": true,
+        "moment_s": 4,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": null,\n  \"moment_s\": null,\n  \"tempo_change\": null,\n  \"explication\": \"Le clip présente un motif de güira avec un changement de motif à 4 secondes. Le tempo reste stable à 120 BPM.\" }",
+      "correct": false,
+      "error": "avant, apres, changement, moment_s, tempo_change",
+      "latency_s": 5.29,
+      "prompt_tokens": 189,
+      "output_tokens": 75,
+      "ollama_total_ns": 5281466100
+    },
+    {
+      "case_id": "A11",
+      "model": "llama3.2:1b",
+      "expected": {
+        "avant": "majao",
+        "apres": "derecho",
+        "changement": true,
+        "moment_s": 16,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": null,\n  \"moment_s\": null,\n  \"tempo_change\": null,\n  \"explication\": \"Le clip présente un motif de güira qui change de motif à 16 secondes, ce qui suggère une rythmique plus complexe et une variation de la structure du motif. Cela peut indiquer que le rythme de la musique est plus dynamique et que les structures musicales sont plus complexes.\" }",
+      "correct": false,
+      "error": "avant, apres, changement, moment_s, tempo_change",
+      "latency_s": 7.624,
+      "prompt_tokens": 189,
+      "output_tokens": 113,
+      "ollama_total_ns": 7619040600
+    },
+    {
+      "case_id": "A12",
+      "model": "llama3.2:1b",
+      "expected": {
+        "avant": null,
+        "apres": null,
+        "changement": null,
+        "moment_s": null,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": null,\n  \"explication\": \"Les mesures du clip sont temporellement stables, ce qui signifie que le rythme et la pente du signal audio ne changent pas. Les motifs de güira avant et après le repère sont inconnus, ce qui signifie que le changement de motif n'a pas été validé. Cela signifie que le tempo et la pente du signal audio restent constantes tout au long du clip.\" }",
+      "correct": false,
+      "error": "changement, tempo_change",
+      "latency_s": 8.71,
+      "prompt_tokens": 190,
+      "output_tokens": 136,
+      "ollama_total_ns": 8706692800
+    },
+    {
+      "case_id": "A01",
+      "model": "qwen3:1.7b",
+      "expected": {
+        "avant": "derecho",
+        "apres": "majao",
+        "changement": true,
+        "moment_s": 8,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"güira avant=derecho\",\n  \"après\": \"güira après=majao\",\n  \"changement\": true,\n  \"moment_s\": 8,\n  \"tempo_change\": null,\n  \"explication\": \"Le motif change à 8 secondes, mais le tempo reste stable. Le changement de motif est détecté, tandis que le tempo n'a pas été modifié.\"\n}",
+      "correct": false,
+      "error": "avant, apres, tempo_change",
+      "latency_s": 7.231,
+      "prompt_tokens": 185,
+      "output_tokens": 96,
+      "ollama_total_ns": 7226626000
+    },
+    {
+      "case_id": "A02",
+      "model": "qwen3:1.7b",
+      "expected": {
+        "avant": "majao",
+        "apres": "derecho",
+        "changement": true,
+        "moment_s": 12,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"majao\",\n  \"apres\": \"derecho\",\n  \"changement\": true,\n  \"moment_s\": 12,\n  \"tempo_change\": null,\n  \"explication\": \"Le changement de motif se produit à 12 secondes. Le tempo reste stable, donc il n'y a pas de changement de tempo.\"\n}",
+      "correct": false,
+      "error": "tempo_change",
+      "latency_s": 6.601,
+      "prompt_tokens": 186,
+      "output_tokens": 83,
+      "ollama_total_ns": 6582878200
+    },
+    {
+      "case_id": "A03",
+      "model": "qwen3:1.7b",
+      "expected": {
+        "avant": "derecho",
+        "apres": "derecho",
+        "changement": false,
+        "moment_s": null,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"güira avant=derecho\",\n  \"après\": \"güira après=derecho\",\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": null,\n  \"explication\": \"Le motif est identique avant et après, donc il n'y a pas de changement de motif. Le tempo est stable, donc il n'y a pas de changement de tempo.\"\n}",
+      "correct": false,
+      "error": "avant, apres, tempo_change",
+      "latency_s": 9.21,
+      "prompt_tokens": 184,
+      "output_tokens": 96,
+      "ollama_total_ns": 9205966500
+    },
+    {
+      "case_id": "A04",
+      "model": "qwen3:1.7b",
+      "expected": {
+        "avant": "majao",
+        "apres": "majao",
+        "changement": false,
+        "moment_s": null,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"majao\",\n  \"apres\": \"majao\",\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": null,\n  \"explication\": \"Les motifs sont identiques avant et après, donc il n'y a pas de changement de motif. Le tempo est stable, donc aucun changement de tempo n'est détecté.\"\n}",
+      "correct": false,
+      "error": "tempo_change",
+      "latency_s": 7.722,
+      "prompt_tokens": 184,
+      "output_tokens": 89,
+      "ollama_total_ns": 7718388500
+    },
+    {
+      "case_id": "A05",
+      "model": "qwen3:1.7b",
+      "expected": {
+        "avant": "derecho",
+        "apres": "mambo",
+        "changement": true,
+        "moment_s": 6,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"güira avant=derecho\",\n  \"après\": \"güira après=mambo\",\n  \"changement\": true,\n  \"moment_s\": 6,\n  \"tempo_change\": null,\n  \"explication\": \"Le changement de motif se produit à 6 secondes. Le tempo reste stable, donc il n'y a pas de changement de tempo.\"\n}",
+      "correct": false,
+      "error": "avant, apres, tempo_change",
+      "latency_s": 7.772,
+      "prompt_tokens": 185,
+      "output_tokens": 89,
+      "ollama_total_ns": 7768029900
+    },
+    {
+      "case_id": "A06",
+      "model": "qwen3:1.7b",
+      "expected": {
+        "avant": "mambo",
+        "apres": "derecho",
+        "changement": true,
+        "moment_s": 10,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"mambo\",\n  \"apres\": \"derecho\",\n  \"changement\": true,\n  \"moment_s\": 10,\n  \"tempo_change\": null,\n  \"explication\": \"Le changement de motif a lieu à 10 secondes. Le tempo reste stable, donc il n'y a pas de changement de tempo.\"\n}",
+      "correct": false,
+      "error": "tempo_change",
+      "latency_s": 12.664,
+      "prompt_tokens": 186,
+      "output_tokens": 84,
+      "ollama_total_ns": 12657629400
+    },
+    {
+      "case_id": "A07",
+      "model": "qwen3:1.7b",
+      "expected": {
+        "avant": "majao",
+        "apres": "mambo",
+        "changement": true,
+        "moment_s": 8,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"majao\",\n  \"apres\": \"mambo\",\n  \"changement\": true,\n  \"moment_s\": 8,\n  \"tempo_change\": null,\n  \"explication\": \"Le motif change de majao à mambo à 8 secondes. Il n'y a pas de changement de tempo.\"\n}",
+      "correct": false,
+      "error": "tempo_change",
+      "latency_s": 12.034,
+      "prompt_tokens": 185,
+      "output_tokens": 78,
+      "ollama_total_ns": 12028349700
+    },
+    {
+      "case_id": "A08",
+      "model": "qwen3:1.7b",
+      "expected": {
+        "avant": "mambo",
+        "apres": "majao",
+        "changement": true,
+        "moment_s": 14,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"mambo\",\n  \"apres\": \"majao\",\n  \"changement\": true,\n  \"moment_s\": 14,\n  \"tempo_change\": null,\n  \"explication\": \"Le changement de motif a lieu à 14 secondes. Le tempo reste stable, donc il n'y a pas de changement de tempo.\"\n}",
+      "correct": false,
+      "error": "tempo_change",
+      "latency_s": 6.146,
+      "prompt_tokens": 186,
+      "output_tokens": 83,
+      "ollama_total_ns": 6139176100
+    },
+    {
+      "case_id": "A09",
+      "model": "qwen3:1.7b",
+      "expected": {
+        "avant": null,
+        "apres": null,
+        "changement": null,
+        "moment_s": null,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": null,\n  \"explication\": \"Les motifs de güira avant et après le repère sont inconnus, et aucun changement n'a été validé. Il n'y a donc aucun changement de motif ou de tempo.\"\n}",
+      "correct": false,
+      "error": "changement, tempo_change",
+      "latency_s": 7.132,
+      "prompt_tokens": 186,
+      "output_tokens": 85,
+      "ollama_total_ns": 7129759000
+    },
+    {
+      "case_id": "A10",
+      "model": "qwen3:1.7b",
+      "expected": {
+        "avant": "derecho",
+        "apres": "majao",
+        "changement": true,
+        "moment_s": 4,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"güira avant=derecho\",\n  \"après\": \"güira après=majao\",\n  \"changement\": true,\n  \"moment_s\": 4,\n  \"tempo_change\": null,\n  \"explication\": \"Le changement de motif a lieu à 4 secondes. Le changement de type de güira (derecho à majao) est visible, mais le tempo reste stable. Ainsi, le changement de motif est détecté, mais pas celui du tempo.\"\n}",
+      "correct": false,
+      "error": "avant, apres, tempo_change",
+      "latency_s": 12.396,
+      "prompt_tokens": 185,
+      "output_tokens": 116,
+      "ollama_total_ns": 12391652000
+    },
+    {
+      "case_id": "A11",
+      "model": "qwen3:1.7b",
+      "expected": {
+        "avant": "majao",
+        "apres": "derecho",
+        "changement": true,
+        "moment_s": 16,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": \"majao\",\n  \"apres\": \"derecho\",\n  \"changement\": true,\n  \"moment_s\": 16,\n  \"tempo_change\": null,\n  \"explication\": \"Le motif change à 16 secondes, mais le tempo reste stable. Le changement de motif est détecté, tandis que le tempo n'a pas été modifié.\"\n}",
+      "correct": false,
+      "error": "tempo_change",
+      "latency_s": 12.084,
+      "prompt_tokens": 186,
+      "output_tokens": 90,
+      "ollama_total_ns": 12080536000
+    },
+    {
+      "case_id": "A12",
+      "model": "qwen3:1.7b",
+      "expected": {
+        "avant": null,
+        "apres": null,
+        "changement": null,
+        "moment_s": null,
+        "tempo_change": false
+      },
+      "answer": "{\n  \"avant\": null,\n  \"apres\": null,\n  \"changement\": false,\n  \"moment_s\": null,\n  \"tempo_change\": null,\n  \"explication\": \"Les motifs de güira avant et après le repère sont inconnus, et aucun changement n'a été validé. Il n'y a donc aucun changement de motif ou de tempo.\"\n}",
+      "correct": false,
+      "error": "changement, tempo_change",
+      "latency_s": 10.955,
+      "prompt_tokens": 186,
+      "output_tokens": 85,
+      "ollama_total_ns": 10951852100
+    }
+  ],
+  "limits": [
+    "Les modèles ne reçoivent aucun son.",
+    "Les réponses sont évaluées sur des champs JSON exacts, pas par des experts.",
+    "Les cas sont synthétiques ; même prompt ; un seul passage ; ordre fixe.",
+    "La latence dépend de l'ordinateur et du chargement des modèles."
+  ]
+}

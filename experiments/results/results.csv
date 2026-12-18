@@ -1,0 +1,31 @@
+case_id,kind,bpm,change_bar,seed,variant,step,alpha_bar,expected,expected_s,detected_s,offbeats_detected,correct,absolute_error_ms,snr_db,elapsed_ms,artifact,note
+C01,courant,120,4,41,B0,0,1,transition,8.0,8.0,16,True,0.0,,280.0,C01-B0.wav,
+C01,courant,120,4,41,G1-A,15,0.99641437,transition,8.0,8.0,16,True,0.0,1.27,780.6,C01-G1-A.wav,
+C01,courant,120,4,41,G1-B,200,0.65903851,transition,8.0,,0,False,,-20.31,779.9,C01-G1-B.wav,"Transition absente, ambiguë ou localisée au mauvais repère."
+C02,courant,108,4,57,B0,0,1,transition,8.88888888888889,8.88888888888889,16,True,0.0,,243.0,,
+C02,courant,108,4,57,G1-A,15,0.99641437,transition,8.88888888888889,8.88888888888889,16,True,0.0,0.83,727.7,,
+C02,courant,108,4,57,G1-B,200,0.65903851,transition,8.88888888888889,,0,False,,-20.75,740.7,,"Transition absente, ambiguë ou localisée au mauvais repère."
+C03,courant,116,3,71,B0,0,1,transition,6.206893424036281,6.206893424036281,12,True,0.0,,251.4,,
+C03,courant,116,3,71,G1-A,15,0.99641437,transition,6.206893424036281,6.206893424036281,12,True,0.0,1.08,692.8,,
+C03,courant,116,3,71,G1-B,200,0.65903851,transition,6.206893424036281,,0,False,,-20.49,679.8,,"Transition absente, ambiguë ou localisée au mauvais repère."
+C04,courant,128,5,83,B0,0,1,transition,9.37501133786848,9.37501133786848,20,True,0.0,,216.1,,
+C04,courant,128,5,83,G1-A,15,0.99641437,transition,9.37501133786848,9.37501133786848,20,True,0.0,1.6,599.8,,
+C04,courant,128,5,83,G1-B,200,0.65903851,transition,9.37501133786848,,0,False,,-19.97,609.4,,"Transition absente, ambiguë ou localisée au mauvais repère."
+C05,courant,136,4,101,B0,0,1,transition,7.058820861678004,7.058820861678004,16,True,0.0,,197.5,,
+C05,courant,136,4,101,G1-A,15,0.99641437,transition,7.058820861678004,7.058820861678004,16,True,0.0,1.82,572.3,,
+C05,courant,136,4,101,G1-B,200,0.65903851,transition,7.058820861678004,,0,False,,-19.75,576.4,,"Transition absente, ambiguë ou localisée au mauvais repère."
+C06,courant,144,4,119,B0,0,1,transition,6.666666666666667,6.666666666666667,16,True,0.0,,217.3,,
+C06,courant,144,4,119,G1-A,15,0.99641437,transition,6.666666666666667,6.666666666666667,16,True,0.0,2.08,592.9,,
+C06,courant,144,4,119,G1-B,200,0.65903851,transition,6.666666666666667,,0,False,,-19.5,582.3,,"Transition absente, ambiguë ou localisée au mauvais repère."
+C07,précoce,120,1,131,B0,0,1,transition,2.0,2.0,4,True,0.0,,221.9,,
+C07,précoce,120,1,131,G1-A,15,0.99641437,transition,2.0,2.0,4,True,0.0,1.14,618.5,,
+C07,précoce,120,1,131,G1-B,200,0.65903851,transition,2.0,,0,False,,-20.43,630.8,,"Transition absente, ambiguë ou localisée au mauvais repère."
+C08,tardif,120,7,143,B0,0,1,transition,14.0,14.0,28,True,0.0,,213.5,,
+C08,tardif,120,7,143,G1-A,15,0.99641437,transition,14.0,14.0,28,True,0.0,1.39,654.5,,
+C08,tardif,120,7,143,G1-B,200,0.65903851,transition,14.0,,0,False,,-20.19,667.5,,"Transition absente, ambiguë ou localisée au mauvais repère."
+C09,sans changement,120,,157,B0,0,1,sans_transition,,,32,True,,,234.2,,
+C09,sans changement,120,,157,G1-A,15,0.99641437,sans_transition,,,32,True,,1.43,664.4,,
+C09,sans changement,120,,157,G1-B,200,0.65903851,sans_transition,,,0,True,,-20.15,660.4,,
+C10,tempo incompatible,180,4,173,B0,0,,refus,,,,True,,,17.7,,Entrée refusée avant bruitage. Le tempo choisi ferait se chevaucher les frappes.
+C10,tempo incompatible,180,4,173,G1-A,15,,refus,,,,True,,,17.7,,Entrée refusée avant bruitage. Le tempo choisi ferait se chevaucher les frappes.
+C10,tempo incompatible,180,4,173,G1-B,200,,refus,,,,True,,,17.7,,Entrée refusée avant bruitage. Le tempo choisi ferait se chevaucher les frappes.

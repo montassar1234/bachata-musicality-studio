@@ -1,0 +1,3 @@
+date,endpoint,concurrency,requests,success,mean_ms,p95_ms,workload,notes
+2026-12-18,/generate-exercise,1,4,4,256.2,255.7,"Derecho → Majao, bpm=120, bongo=true","Mesure locale, petit N"
+2026-12-18,/generate-exercise,3,6,6,819.6,875.2,"Derecho → Majao, bpm=120, bongo=true","Mesure locale, petit N; p95 empirique"

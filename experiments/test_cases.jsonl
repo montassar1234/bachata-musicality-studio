@@ -1,0 +1,10 @@
+{"id":"C01","kind":"courant","bpm":120,"change_bar":4,"seed":41,"expected":"transition"}
+{"id":"C02","kind":"courant","bpm":108,"change_bar":4,"seed":57,"expected":"transition"}
+{"id":"C03","kind":"courant","bpm":116,"change_bar":3,"seed":71,"expected":"transition"}
+{"id":"C04","kind":"courant","bpm":128,"change_bar":5,"seed":83,"expected":"transition"}
+{"id":"C05","kind":"courant","bpm":136,"change_bar":4,"seed":101,"expected":"transition"}
+{"id":"C06","kind":"courant","bpm":144,"change_bar":4,"seed":119,"expected":"transition"}
+{"id":"C07","kind":"précoce","bpm":120,"change_bar":1,"seed":131,"expected":"transition"}
+{"id":"C08","kind":"tardif","bpm":120,"change_bar":7,"seed":143,"expected":"transition"}
+{"id":"C09","kind":"sans changement","bpm":120,"change_bar":null,"seed":157,"expected":"sans_transition"}
+{"id":"C10","kind":"tempo incompatible","bpm":180,"change_bar":4,"seed":173,"expected":"refus"}

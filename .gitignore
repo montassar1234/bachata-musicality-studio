@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environnements et secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Fichiers temporaires de démonstration
+*.tmp
+*.log
+experiments/results_multi/segment_*.wav
+experiments/results_multi/test_transition.mp3
+output/pdf/*_check_*.png
+output/pdf/rapport_final_last_page_check.png
+
+# Artefacts locaux volumineux ou générés
+.build_bachata_slides/
+*.zip
+*.7z

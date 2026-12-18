@@ -1,0 +1,26 @@
+{
+  "question": "Est-ce que la musique a accéléré ?",
+  "attendu": "Non, le tempo du clip de référence reste constant à 120 BPM.",
+  "appels": [
+    {
+      "modele": "qwen3:0.6b",
+      "reponse": "Oui, la musique a accéléré. Le clip montre un tempo constant à 120 BPM, mais les grattements sont plus longs sur les temps principaux.\n\nSource consultée : Joan Soriano et ses musiciens, Bachata Breakdown En Vivo, iASO Records\nhttps://iasorecords.com/release/bachata-breakdown-en-vivo",
+      "controle_valide": false,
+      "erreur": null,
+      "duree_secondes": 44.91
+    },
+    {
+      "modele": "qwen3:1.7b",
+      "reponse": "Non, la musique n'a pas accéléré, car le tempo reste constant à 120 BPM, même avec les changements programmés.  \n\nLa musique ne présente pas d'accélération, car le tempo reste constant tout au long du clip.\n\nSource consultée : Joan Soriano et ses musiciens, Bachata Breakdown En Vivo, iASO Records\nhttps://iasorecords.com/release/bachata-breakdown-en-vivo",
+      "controle_valide": true,
+      "erreur": null,
+      "duree_secondes": 28.5
+    }
+  ],
+  "cascade_rejeu": {
+    "modele_retenu": "qwen3:1.7b",
+    "appels_utilises": 2,
+    "reponse": "Non, la musique n'a pas accéléré, car le tempo reste constant à 120 BPM, même avec les changements programmés.  \n\nLa musique ne présente pas d'accélération, car le tempo reste constant tout au long du clip.\n\nSource consultée : Joan Soriano et ses musiciens, Bachata Breakdown En Vivo, iASO Records\nhttps://iasorecords.com/release/bachata-breakdown-en-vivo"
+  },
+  "limite": "La cascade rejoue les réponses individuelles déjà mesurées. Le contrôle porte uniquement sur cette question et ne vérifie pas toutes les affirmations ni la pertinence de la source."
+}
