@@ -1,0 +1,13 @@
+Voici Bachata Musicality Studio, l’interface Lovable réelle du projet. Elle propose un entraînement simple pour reconnaître les motifs de güira en bachata.
+
+Dans l’onglet Exercice, l’utilisateur choisit un scénario musical : Derecho vers Majao, Majao vers Mambo, ou un motif stable. Il peut activer le bongo et régler le tempo, puis lancer la génération audio.
+
+L’application produit un exercice contrôlé et affiche le lecteur audio. Le danseur écoute le passage, repère le marqueur, puis répond au moyen des choix proposés. Le résultat indique si la réponse est correcte, partiellement correcte ou à corriger.
+
+L’onglet Musique réelle permet d’importer un fichier MP3, WAV ou une vidéo. Dans cette démonstration, l’application affiche les contrôles réellement disponibles : extraction audio, estimation du BPM, choix d’un extrait et sélection de l’instrument à observer. Pour une musique réelle sans annotation de référence, le résultat reste indicatif.
+
+L’onglet Multi-modèles présente la partie Multi-LLM. L’application distingue le modèle principal du modèle de secours et sépare les mesures audio des explications en langage naturel. Cette séparation évite de faire croire au modèle qu’il écoute directement le fichier audio.
+
+La version affichée est une prévisualisation Lovable. Le badge indique qu’aucune adresse de backend n’est configurée dans cette prévisualisation. Les appels réels au backend local seront donc activés lors de la transition finale, sans inventer de réponse.
+
+Cette démonstration montre l’interface réellement construite : génération d’exercice, analyse de musique réelle et architecture Multi-LLM. La prochaine étape est de connecter l’API locale et de valider les motifs avec un corpus bachata annoté par plusieurs experts.
